@@ -2,20 +2,19 @@
 
 # Airbnb Touristification in Rome: A Composite Index Across the 15 Municipi
 
-> Building a multidimensional composite indicator in R to measure how strongly short-term Airbnb rentals affect each district of Rome (2025).
+> Building a multidimensional composite indicator in R to measure how strongly short-term Airbnb rentals affect each district of Rome using the compind R package (2025).
 
 
 
 
 ## Problem Statement: What is airbnbification?
+Airbnbification is the Airbnb- accelerated transformation of cities around tourist consumption. In particular, Airbnb and other short-term rentals can reshape cities by:
 
-Airbnb and other short-term rentals can reshape cities. They can:
+- putting  pressure on the housing market and make it harder for residents to find homes, as houses that were once destined for residents are now for tourists
+- replacing local shops with businesses aimed at tourists, such as lockers, souvenir stores, chain restaurants  
+- pushing out marginalised groups, such as young people and the homeless, to mantain decorum and make the city appealing to tourists  
 
-- put pressure on the housing market and make it harder for residents to find homes, as houses that were once destined for residents are now for tourists
-- replace local shops with businesses aimed at tourists, such as lockers, souvenir stores, chain restaurants  
-- push out marginalised groups, such as young people and the homeless, to mantain decorum and make the city appealing to tourists  
-
-Rome is a strong case study. It is one of the world's top tourist destinations, it had about **37,650 active Airbnb listings** in September 2025, and recorded more than **22.9 million tourist stays** in 2025. 2025 is a particular year, since the city hosted the Jubilee, seeing a rise in tourist presence: this project takes this into consideration, but only as a reference, it does not have the intent to analyse how the Jubilee shaped Airbnbification in Rome.
+Rome is a strong case study. It is one of the world's top tourist destinations, it had about **37,650 active Airbnb listings** in September 2025, and recorded more than **22.9 million tourist stays** in 2025. 2025 is a particular year, since the city hosted the Jubilee, seeing a rise in tourist presence: this project takes this into consideration, but only as a reference, the project does not have the intent to analyse how the Jubilee shaped Airbnbification in Rome.
 
 **Research question:** How strongly does Airbnb-driven touristification affect each of Rome's 15 'municipi', and how do the districts differ? Which districts are the most affected? 
 
