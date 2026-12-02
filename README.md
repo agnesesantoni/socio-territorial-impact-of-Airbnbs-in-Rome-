@@ -1,8 +1,8 @@
 
 
-# Airbnb Touristification in Rome: A Composite Index Across the 15 Municipi
+# Airbnb Touristification in Rome: A Composite Index Across the 15 Municipi (administrative districts) 
 
-> Building a multidimensional composite indicator in R to measure how strongly short-term Airbnb rentals affect each district of Rome using the compind R package (2025).
+> Built a multidimensional composite indicator in R to measure how strongly short-term Airbnb rentals affect each district of Rome using the compind R package (2025).
 
 
 
@@ -10,7 +10,7 @@
 ## Problem Statement: What is airbnbification?
 Airbnbification is the Airbnb- accelerated transformation of cities around tourist consumption. In particular, Airbnb and other short-term rentals can reshape cities by:
 
-- putting  pressure on the housing market and make it harder for residents to find homes, as houses that were once destined for residents are now for tourists
+- putting  pressure on the housing market and make it harder for residents to find homes, as housing that was  once destined for residents is now for tourist consumption 
 - replacing local shops with businesses aimed at tourists, such as lockers, souvenir stores, chain restaurants  
 - pushing out marginalised groups, such as young people and the homeless, to mantain decorum and make the city appealing to tourists  
 
@@ -24,11 +24,11 @@ Rome is a strong case study. It is one of the world's top tourist destinations, 
 
 | | |
 |---|---|
-| **Unit of analysis** | 15 municipi (districts) of Rome |
+| **Units of analysis** | 15 municipi (districts) of Rome |
 | **Time reference** | 2025 (Airbnb data: Sept 2025; official statistics: Dec 2024) |
 | **Dimensions** | 3 (territory, housing, exclusion of residents/decorum) |
 | **Indicators** | 11 ratios built from 12+ raw variables |
-| **Normalization** | Min-max (0 to 1) |
+| **Normalization** | Min-max (0 to 1 scale) |
 | **Aggregation** | Arithmetic mean within dimensions, geometric mean across dimensions |
 | **Tools** | R (`Compind`, `corrplot`)|
 
@@ -96,7 +96,7 @@ All variables are counted per municipio, which is the administrative division of
 The design follows Lazarsfeld's process of turning a complex concept into measurable indicators.
 
 1. **Define the construct and its dimensions** (territory, housing, exclusion of residents/decorum).
-2. **Build indicators** as density or coexistence ratios and assign each a polarity.Such indicators where built on an excel worksheet for each dimension and are contained inside the indicator matrices folder .
+2. **Build indicators** as density or coexistence ratios and assign each a polarity.Such indicators where built on an excel worksheet for each dimension. These are stored inside the indicator matrices folder .
 3. **Check correlations** (Pearson) within each dimension to guide the choice of measurement model. Correlations were mostly low, so a **formative model** was used: indicators capture different parts of the concept rather than being interchangeable.
 4. **Standardize** with **min-max scaling**. This gives unitless values between 0 and 1 and keeps the relative distances between districts. It was preferred to rank normalization (flattens differences) and z-scores (negative values, harder to read), as it already gives a form of ranking.
 5. **Aggregate within each dimension** with the **arithmetic mean** (compensatory approach).
@@ -106,7 +106,7 @@ The design follows Lazarsfeld's process of turning a complex concept into measur
 
 | Dimension | Correlation finding | Decision |
 |---|---|---|
-| 1. Territory | Density and carrying capacity: r = 0.99. All other pairs are low (up to -0.49). | Both kept, since they measure different things (spatial concentration vs. pressure on residents). |
+| 1. Territory | Density and carrying capacity: r = 0.99. All other pairs are low (up to -0.49). | Both kept, since they measure different aspects  (spatial concentration vs. pressure on residents). |
 | 2. Housing | All correlations low to moderate (highest: 0.57 between public housing and youth share). | Formative model. |
 | 3. Exclusion/decorum | Care services and decorum: r = 0.97. Commercial gentrification is negatively correlated with both (-0.77, -0.62). | Treated as formative, since internal coherence is not high enough for a reflective model. |
 
@@ -135,11 +135,11 @@ The design follows Lazarsfeld's process of turning a complex concept into measur
 ### Key findings
 
 1. **This is not only a city centre problem.** The most affected district is semi-central Appia Antica (VIII), followed by Monteverde (XII). The historic centre ranks third.
-2. **The centre is asymmetric.** Centro Storico (I) has by far the highest territorial impact (0.591) but the lowest exclusion score (0.333), which pulls its composite down. 
+2. **The centre is asymmetric.** Centro Storico (I) has by far the highest territorial impact (0.591) but the lowest exclusion score (0.333), which pulls its composite down, but this is mostly due to the presence of the most important historical landmarks. 
 3. **Parioli/Nomentano (II)** combines the highest housing (0.803) and exclusion (0.856) scores with low impact on the territory.
 4. **Semi-central and eastern districts** (V, VII, VIII, XII) show Airbnb replacing hotels, with a high share of professional hosts. These areas are in transition and the phenomena is professionalising itself.
-5. **The outskirts** (IV, VI) score lowest, partly because of more public housing and less tourism. This does not mean they are doing well, as they still show gaps in services.
-6. **Housing and exclusion scores are high almost everywhere**, pointing to a city-wide problem of young people leaving neighbourhoods and a lack of care services for residents.
+5. **The outskirts** (IV, VI) score lowest, partly because of more public housing and less tourism. This does not mean they are doing well, as they still show gaps in services, but the study does not analyse whether this is a consequence or cause of Airbnbfication.
+6. **Housing and exclusion scores are high almost everywhere**,  this states there is  a city-wide problem of young people leaving neighbourhoods and a lack of care services for residents.
 
 
 
@@ -149,8 +149,8 @@ The design follows Lazarsfeld's process of turning a complex concept into measur
 
 - **Spatial scale:** municipi are large and internally mixed, so averages hide local differences.
 - **Proxies:** some indicators are rough approximations (homeless people registered at fictitious addresses; retail and food-service categories serve both tourists and residents).
-- **Data age:** public housing data is from 2018, and the sources are not systematically updated.
+- **Data age:** public housing data is from 2018, and the sources are not systematically updated, but a Nonna Roma report states that there has not been any substantial change in public housing in Rome since then.
 - **Attribution:** it is hard to separate Airbnb effects from long-standing problems, such as the state of public housing.
 - **Jubilee year:** the 2025 Jubilee may have inflated some measures, but it is not analysed separately.
-- **Indicator overlap:** density and carrying capacity are almost perfectly correlated (r = 0.99), so territorial impact is effectively counted twice.
+- **Indicator overlap:** density and carrying capacity are almost perfectly correlated (r = 0.99), so territorial impact is effectively counted twice, statistically speaking.
 
